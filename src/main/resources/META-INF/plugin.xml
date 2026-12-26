@@ -1,0 +1,79 @@
+<idea-plugin>
+    <id>me.useaitools.geo-llms-txt-auditor</id>
+    <name>AI SEO, llms.txt &amp; GEO Auditor (UseAITools.me)</name>
+    <version>1.0.0</version>
+    <vendor email="support@useaitools.me" url="https://useaitools.me/audit/?utm_source=jetbrains&amp;utm_medium=marketplace&amp;utm_campaign=exp011_geo_auditor">UseAITools Studio</vendor>
+
+    <description><![CDATA[
+        <p><b>Audit your SaaS or AI product repository inside JetBrains IDEs for ChatGPT, Perplexity, and Claude search visibility.</b> Scores <code>/llms.txt</code>, <code>/llms-full.txt</code>, <code>JSON-LD @graph</code>, SSR pricing clarity, and AI crawler <code>robots.txt</code> rules on a calibrated 100-point scale.</p>
+
+        <h3>Free Local &amp; Live GEO Audit ($0)</h3>
+        <ul>
+            <li><b>/llms.txt &amp; /llms-full.txt Readiness (50 pts)</b>: validates H1, summary blockquote, Markdown sections, HTTPS link context, and flags HTML Soft-404 responses.</li>
+            <li><b>JSON-LD @graph Schema (25 pts)</b>: verifies <code>SoftwareApplication</code>, <code>Organization</code>, <code>Product</code>, and <code>Offer</code> structured data.</li>
+            <li><b>SSR Pricing Clarity &amp; AI Crawler robots.txt (25 pts)</b>: catches empty SPA shells and blocks against <code>GPTBot</code>, <code>OAI-SearchBot</code>, <code>PerplexityBot</code>, and <code>ClaudeBot</code>.</li>
+            <li><b>10/day Live Domain Checks &amp; Verified SVG Badge</b>: pull live scores from <code>api.useaitools.me</code>, generate starter <code>llms.txt</code>, and copy Markdown/HTML/JSX badge snippets in one click.</li>
+        </ul>
+
+        <h3>Optional Directory Launch &amp; GEO Packs (UseAITools.me)</h3>
+        <ul>
+            <li><b>Fast-Track 48h Review + Custom GEO Pack ($49 one-time)</b>: 48h directory approval, custom <code>/llms.txt</code> &amp; <code>JSON-LD @graph</code> starter pack, and weekly leaderboard entry.</li>
+            <li><b>Featured Launch Spotlight ($199 / 30d)</b>: 30-day homepage spotlight, category #1 placement, and newsletter feature.</li>
+        </ul>
+
+        <p><a href="https://useaitools.me/submit/?tier=fast49&amp;utm_source=jetbrains&amp;utm_medium=marketplace&amp;utm_campaign=exp011_geo_auditor">Fast-Track 48h Review ($49)</a> |
+           <a href="https://useaitools.me/submit/?tier=featured199&amp;utm_source=jetbrains&amp;utm_medium=marketplace&amp;utm_campaign=exp011_geo_auditor">Featured Launch ($199 / 30d)</a> |
+           <a href="https://useaitools.me/leaderboard/">Weekly AI Launch Leaderboard</a></p>
+        <p><a href="https://useaitools.me/audit/">Live Web GEO Auditor</a> | <a href="https://useaitools.me/badges/">Verified GEO Badges</a></p>
+    ]]></description>
+
+    <change-notes><![CDATA[
+        <ul>
+            <li>Initial JetBrains Marketplace release matching Open VSX v1.0.3 ruleset.</li>
+            <li>Calibrated 100-point local auditor for llms.txt, llms-full.txt, JSON-LD @graph, SSR pricing, and robots.txt AI crawlers.</li>
+            <li>Includes 10/day live api.useaitools.me scoring, verified SVG badge snippets (HTML/MD/JSX), and starter llms.txt generator.</li>
+        </ul>
+    ]]></change-notes>
+
+    <depends>com.intellij.modules.platform</depends>
+
+    <extensions defaultExtensionNs="com.intellij">
+        <toolWindow id="AI SEO &amp; GEO Auditor"
+                    anchor="right"
+                    factoryClass="me.useaitools.geoauditor.GeoAuditorToolWindowFactory"/>
+        <notificationGroup id="AI SEO &amp; GEO Auditor" displayType="BALLOON"/>
+    </extensions>
+
+    <actions>
+        <group id="me.useaitools.geoauditor.ToolsGroup"
+               text="AI SEO, llms.txt &amp; GEO Auditor"
+               description="100-point local &amp; live GEO readiness auditor for ChatGPT, Perplexity, and Claude search visibility"
+               popup="true">
+            <add-to-group group-id="ToolsMenu" anchor="last"/>
+            <action id="me.useaitools.geoauditor.ScanWorkspace"
+                    class="me.useaitools.geoauditor.ScanWorkspaceAction"
+                    text="Scan Local Workspace (Free 100-pt GEO Audit)"
+                    description="Score llms.txt, llms-full.txt, JSON-LD @graph, SSR pricing, and robots.txt locally"/>
+            <action id="me.useaitools.geoauditor.LiveAudit"
+                    class="me.useaitools.geoauditor.LiveAuditAction"
+                    text="Live AI Crawl Audit (api.useaitools.me)"
+                    description="Run a live 10/day GEO check for any public domain via api.useaitools.me"/>
+            <action id="me.useaitools.geoauditor.CopyBadge"
+                    class="me.useaitools.geoauditor.CopyBadgeAction"
+                    text="Copy Verified GEO SVG Badge (HTML / MD / JSX)"
+                    description="Copy live UseAITools.me GEO verification badge snippet to clipboard"/>
+            <action id="me.useaitools.geoauditor.GenerateLlms"
+                    class="me.useaitools.geoauditor.GenerateLlmsAction"
+                    text="Generate Starter llms.txt (Free)"
+                    description="Create a clean starter llms.txt file in the project root"/>
+            <action id="me.useaitools.geoauditor.OpenSubmitFast49"
+                    class="me.useaitools.geoauditor.OpenSubmitFast49Action"
+                    text="Fast-Track 48h Review &amp; Custom GEO Pack ($49)"
+                    description="Open useaitools.me/submit/?tier=fast49 in browser"/>
+            <action id="me.useaitools.geoauditor.OpenLeaderboard"
+                    class="me.useaitools.geoauditor.OpenLeaderboardAction"
+                    text="Open Weekly AI Launch Leaderboard"
+                    description="Open useaitools.me/leaderboard/ in browser"/>
+        </group>
+    </actions>
+</idea-plugin>
